@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Presente do Subjuntivo: Verbos Irregulares (PT-BR)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 text-slate-800">
+
+    <!-- Contenedor Principal -->
+    <main class="w-full max-w-2xl bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+        
+        <!-- Encabezado -->
+        <header class="bg-slate-900 text-white px-6 py-5 sm:px-8 flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    Português Brasileiro (PT-BR)
+                </span>
+                <div id="header-stats" class="flex items-center gap-2 text-sm font-medium">
+                    <span class="bg-slate-800 text-slate-200 px-3 py-1 rounded-full">
+                        Pregunta <span id="current-num" class="font-bold text-white">1</span> / 10
+                    </span>
+                    <span class="bg-emerald-950/80 border border-emerald-700/50 text-emerald-300 px-3 py-1 rounded-full">
+                        Aciertos: <span id="live-score" class="font-bold text-white">0</span>
+                    </span>
+                </div>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight leading-snug">Test de Presente do Subjuntivo: Verbos Irregulares</h1>
+        </header>
+
+        <!-- Barra de Progreso -->
+        <div class="w-full bg-slate-100 h-2">
+            <div id="progress-bar" class="bg-emerald-500 h-2 transition-all duration-500 ease-out" style="width: 10%;"></div>
+        </div>
+
+        <!-- Vista de Pregunta -->
+        <section id="quiz-screen" class="p-6 sm:p-8 fade-in">
+            <p class="text-sm text-slate-500 font-medium mb-3">Completa la frase con la forma correcta del verbo entre paréntesis:</p>
+            
+            <!-- Frase -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 mb-6">
+                <p id="question-text" class="text-lg sm:text-xl font-medium text-slate-800 leading-relaxed text-center">
+                    <!-- Se inserta dinámicamente -->
+                </p>
+            </div>
+
+            <!-- Formulario de Respuesta -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <input 
+                    type="text" 
+                    id="answer-input" 
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    placeholder="Escribe el verbo conjugado..."
+                    class="flex-1 w-full px-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition text-base sm:text-lg"
+                >
+                <button 
+                    id="submit-btn"
+                    class="w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold rounded-xl shadow-sm transition cursor-pointer"
+                >
+                    Comprobar
+                </button>
+            </div>
+
+            <!-- Barra de inserción rápida de caracteres del portugués -->
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+                <span class="text-xs font-medium text-slate-500 mr-1">Caracteres rápidos:</span>
+                <button type="button" data-char="á" class="char-btn px-3 py-1.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 hover:border-emerald-300 active:scale-95 text-slate-700 font-semibold rounded-lg border border-slate-200 transition text-sm cursor-pointer">á</button>
+                <button type="button" data-char="ã" class="char-btn px-3 py-1.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 hover:border-emerald-300 active:scale-95 text-slate-700 font-semibold rounded-lg border border-slate-200 transition text-sm cursor-pointer">ã</button>
+                <button type="button" data-char="ê" class="char-btn px-3 py-1.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 hover:border-emerald-300 active:scale-95 text-slate-700 font-semibold rounded-lg border border-slate-200 transition text-sm cursor-pointer">ê</button>
+                <button type="button" data-char="ç" class="char-btn px-3 py-1.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 hover:border-emerald-300 active:scale-95 text-slate-700 font-semibold rounded-lg border border-slate-200 transition text-sm cursor-pointer">ç</button>
+            </div>
+            
+            <!-- Mensaje de error si el campo está vacío -->
+            <p id="empty-warning" class="hidden text-sm text-amber-600 mt-2 font-medium">
+                Por favor, escribe una respuesta antes de comprobar.
+            </p>
+
+            <!-- Caja de Retroalimentación (Oculta hasta responder) -->
+            <div id="feedback-box" class="hidden mt-6 p-5 rounded-2xl border fade-in">
+                <div class="flex items-start gap-3">
+                    <div id="feedback-icon" class="shrink-0 w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm mt-0.5"></div>
+                    <div class="flex-1">
+                        <h3 id="feedback-title" class="font-bold text-base"></h3>
+                        <p id="feedback-detail" class="text-sm mt-1 leading-relaxed"></p>
+                        <div class="mt-3 pt-3 border-t border-current/10 text-sm">
+                            <span class="font-semibold">Regla:</span>
+                            <span id="feedback-rule"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-5 flex justify-end">
+                    <button 
+                        id="next-btn"
+                        class="w-full sm:w-auto px-6 py-2.5 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold rounded-xl transition cursor-pointer"
+                    >
+                        Siguiente pregunta →
+                    </button>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-400 text-center mt-6">
+                Consejo: Puedes presionar <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-600 font-mono">Enter</kbd> para enviar y avanzar.
+            </p>
+        </section>
+
+        <!-- Vista de Resultados -->
+        <section id="results-screen" class="hidden p-6 sm:p-8 fade-in">
+            <div class="text-center mb-8">
+                <div class="inline-flex flex-col items-center justify-center w-24 h-24 rounded-full bg-emerald-100 text-emerald-700 font-bold mb-4 border-4 border-emerald-50">
+                    <span class="text-2xl leading-none"><span id="final-score">0</span>/10</span>
+                    <span id="final-percent" class="text-xs font-semibold text-emerald-600 mt-1">0%</span>
+                </div>
+                <h2 id="result-heading" class="text-2xl font-bold text-slate-900">¡Prueba completada!</h2>
+                <p id="result-subtext" class="text-slate-600 mt-1"></p>
+            </div>
+
+            <!-- Resumen de respuestas -->
+            <div class="space-y-3 max-h-80 overflow-y-auto pr-1 mb-8" id="summary-list">
+                <!-- Se genera dinámicamente -->
+            </div>
+
+            <!-- Botones de Reinicio -->
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <button 
+                    id="restart-btn"
+                    class="w-full sm:w-auto px-6 py-3.5 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-semibold rounded-xl shadow-md transition cursor-pointer"
+                >
+                    Repetir test
+                </button>
+                <button 
+                    id="shuffle-btn"
+                    class="w-full sm:w-auto px-6 py-3.5 bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold rounded-xl shadow-md transition cursor-pointer"
+                >
+                    Reiniciar y mezclar
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Banco de preguntas: Verbos Irregulares en Presente do Subjuntivo (PT-BR)
+        const baseQuestions = [
+            {
+                before: "Espero que você",
+                verb: "ser",
+                after: "muito feliz no seu novo emprego.",
+                answer: "seja",
+                rule: '"Ser" es completamente irregular en el presente de subjuntivo (eu/você/ele seja, nós sejamos, eles sejam).'
+            },
+            {
+                before: "Tomara que eles",
+                verb: "estar",
+                after: "em casa agora.",
+                answer: "estejam",
+                rule: '"Estar" es irregular y usa la raíz "estej-" (esteja, estejamos, estejam).'
+            },
+            {
+                before: "É melhor que você",
+                verb: "ir",
+                after: "ao médico hoje.",
+                answer: "vá",
+                rule: '"Ir" es totalmente irregular: eu/você/ele vá, nós vamos, eles vão. No olvides la tilde en "vá".'
+            },
+            {
+                before: "Duvido que ela",
+                verb: "saber",
+                after: "onde eu guardei as chaves.",
+                answer: "saiba",
+                rule: '"Saber" cambia completamente su raíz a "saib-" (saiba, saibamos, saibam).'
+            },
+            {
+                before: "Embora eu não",
+                verb: "querer",
+                after: "sair, preciso resolver isso hoje.",
+                answer: "queira",
+                rule: '"Querer" es irregular en el subjuntivo y usa la raíz "queir-" (queira, queiramos, queiram).'
+            },
+            {
+                before: "Espero que tudo",
+                verb: "dar",
+                after: "certo na sua entrevista!",
+                answer: "dê",
+                rule: '"Dar" es irregular: eu/você/ele dê (con acento circunflejo), nós demos, eles deem.'
+            },
+            {
+                before: "Tomara que não",
+                verb: "haver",
+                after: "trânsito na estrada hoje.",
+                answer: "haja",
+                rule: '"Haver" (con sentido de existir, impersonal) forma el presente de subjuntivo como "haja".'
+            },
+            {
+                before: "Quero que você",
+                verb: "pôr",
+                after: "os livros em cima da mesa.",
+                answer: "ponha",
+                rule: 'Deriva de la 1.ª persona del presente de indicativo ("eu ponho"): ponha, ponhamos, ponham.'
+            },
+            {
+                before: "Acho difícil que eles",
+                verb: "poder",
+                after: "chegar antes das oito.",
+                answer: "possam",
+                rule: 'Deriva de "eu posso" (presente de indicativo): possa, possamos, possam.'
+            },
+            {
+                before: "Peço que vocês",
+                verb: "fazer",
+                after: "silêncio durante a apresentação.",
+                answer: "façam",
+                rule: 'Deriva de "eu faço": faça, façamos, façam (manteniendo la cedilla "ç").'
+            }
+        ];
+
+        // Estado de la aplicación
+        let activeQuestions = [...baseQuestions];
+        let currentIndex = 0;
+        let correctCount = 0;
+        let hasAnswered = false;
+        let userResults = [];
+
+        // Referencias al DOM
+        const currentNumEl = document.getElementById('current-num');
+        const liveScoreEl = document.getElementById('live-score');
+        const headerStats = document.getElementById('header-stats');
+        const progressBar = document.getElementById('progress-bar');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultsScreen = document.getElementById('results-screen');
+        const questionTextEl = document.getElementById('question-text');
+        const answerInput = document.getElementById('answer-input');
+        const submitBtn = document.getElementById('submit-btn');
+        const emptyWarning = document.getElementById('empty-warning');
+        const feedbackBox = document.getElementById('feedback-box');
+        const feedbackIcon = document.getElementById('feedback-icon');
+        const feedbackTitle = document.getElementById('feedback-title');
+        const feedbackDetail = document.getElementById('feedback-detail');
+        const feedbackRule = document.getElementById('feedback-rule');
+        const nextBtn = document.getElementById('next-btn');
+        const finalScoreEl = document.getElementById('final-score');
+        const finalPercentEl = document.getElementById('final-percent');
+        const resultHeadingEl = document.getElementById('result-heading');
+        const resultSubtextEl = document.getElementById('result-subtext');
+        const summaryListEl = document.getElementById('summary-list');
+        const restartBtn = document.getElementById('restart-btn');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        const charButtons = document.querySelectorAll('.char-btn');
+
+        // Renderizar la pregunta actual
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex];
+            hasAnswered = false;
+
+            currentNumEl.textContent = currentIndex + 1;
+            liveScoreEl.textContent = correctCount;
+            const progressPercent = ((currentIndex + 1) / activeQuestions.length) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            const afterText = q.after.startsWith(',') ? q.after : ` ${q.after}`;
+            questionTextEl.innerHTML = `${q.before} <span class="inline-block border-b-2 border-emerald-500 px-3 text-emerald-700 font-semibold">________</span> <span class="text-slate-500 text-base">(${q.verb})</span>${afterText}`;
+
+            // Reiniciar campo y botones
+            answerInput.value = '';
+            answerInput.disabled = false;
+            answerInput.focus();
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            emptyWarning.classList.add('hidden');
+            feedbackBox.classList.add('hidden');
+
+            // Texto del botón siguiente
+            nextBtn.textContent = currentIndex === activeQuestions.length - 1 ? 'Ver resultados →' : 'Siguiente pregunta →';
+        }
+
+        // Normalizar texto para comparar (ignora espacios extremos y mayúsculas)
+        function normalize(str) {
+            return str.trim().toLowerCase();
+        }
+
+        // Quitar tildes y cedilla para detectar errores exclusivamente ortográficos
+        function stripDiacritics(str) {
+            return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+
+        // Insertar carácter en la posición actual del cursor en el input
+        function insertCharacter(char) {
+            if (hasAnswered || answerInput.disabled) return;
+            const start = answerInput.selectionStart;
+            const end = answerInput.selectionEnd;
+            const value = answerInput.value;
+            answerInput.value = value.slice(0, start) + char + value.slice(end);
+            answerInput.focus();
+            answerInput.setSelectionRange(start + char.length, start + char.length);
+            emptyWarning.classList.add('hidden');
+        }
+
+        // Comprobar la respuesta del usuario
+        function checkAnswer() {
+            if (hasAnswered) return;
+
+            const rawInput = answerInput.value.trim();
+            if (!rawInput) {
+                emptyWarning.classList.remove('hidden');
+                answerInput.focus();
+                return;
+            }
+
+            emptyWarning.classList.add('hidden');
+            hasAnswered = true;
+
+            const q = activeQuestions[currentIndex];
+            const normalizedInput = normalize(rawInput);
+            const normalizedAnswer = normalize(q.answer);
+            const isCorrect = normalizedInput === normalizedAnswer;
+            const isOnlyDiacriticError = !isCorrect && stripDiacritics(normalizedInput) === stripDiacritics(normalizedAnswer);
+
+            if (isCorrect) {
+                correctCount++;
+                liveScoreEl.textContent = correctCount;
+            }
+
+            // Guardar resultado
+            userResults.push({
+                question: q,
+                userAnswer: rawInput,
+                isCorrect: isCorrect,
+                isOnlyDiacriticError: isOnlyDiacriticError
+            });
+
+            // Deshabilitar input y botón comprobar
+            answerInput.disabled = true;
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+            // Mostrar la respuesta en la frase visualmente
+            const afterText = q.after.startsWith(',') ? q.after : ` ${q.after}`;
+            const highlightClass = isCorrect ? 'text-emerald-700 border-emerald-500' : 'text-rose-600 border-rose-500';
+            questionTextEl.innerHTML = `${q.before} <span class="inline-block border-b-2 ${highlightClass} px-2 font-bold">${q.answer}</span>${afterText}`;
+
+            // Configurar caja de feedback
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-amber-50', 'border-amber-200', 'text-amber-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+            feedbackIcon.classList.remove('bg-emerald-600', 'bg-amber-500', 'bg-rose-600', 'text-white');
+
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+                feedbackIcon.classList.add('bg-emerald-600', 'text-white');
+                feedbackIcon.textContent = '✓';
+                feedbackTitle.textContent = '¡Correcto!';
+                feedbackDetail.textContent = `Has escrito correctamente "${q.answer}".`;
+            } else if (isOnlyDiacriticError) {
+                feedbackBox.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-900');
+                feedbackIcon.classList.add('bg-amber-500', 'text-white');
+                feedbackIcon.textContent = '!';
+                feedbackTitle.textContent = '¡Casi! Revisa la tilde o la cedilla (ç)';
+                feedbackDetail.innerHTML = `La conjugación es correcta, pero faltó un acento o cedilla. Escribiste: <span class="font-semibold line-through">${rawInput}</span> • Forma correcta: <span class="font-bold">${q.answer}</span>`;
+            } else {
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+                feedbackIcon.classList.add('bg-rose-600', 'text-white');
+                feedbackIcon.textContent = '✕';
+                feedbackTitle.textContent = 'Incorrecto';
+                feedbackDetail.innerHTML = `Tu respuesta: <span class="font-semibold line-through">${rawInput}</span> • Forma correcta: <span class="font-bold">${q.answer}</span>`;
+            }
+
+            feedbackRule.textContent = q.rule;
+        }
+
+        // Avanzar a la siguiente pregunta o mostrar resultados
+        function nextQuestion() {
+            if (currentIndex < activeQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Mostrar pantalla final de resultados
+        function showResults() {
+            quizScreen.classList.add('hidden');
+            headerStats.classList.add('hidden');
+            resultsScreen.classList.remove('hidden');
+
+            const score = userResults.filter(r => r.isCorrect).length;
+            const percent = Math.round((score / activeQuestions.length) * 100);
+            finalScoreEl.textContent = score;
+            finalPercentEl.textContent = `${percent}%`;
+
+            if (score === 10) {
+                resultHeadingEl.textContent = '¡Excelente trabajo!';
+                resultSubtextEl.textContent = 'Dominas los verbos irregulares del Presente do Subjuntivo. ¡Puntaje perfecto!';
+            } else if (score >= 7) {
+                resultHeadingEl.textContent = '¡Muy bien hecho!';
+                resultSubtextEl.textContent = 'Tienes un buen manejo de los verbos irregulares. Revisa los detalles abajo.';
+            } else {
+                resultHeadingEl.textContent = '¡Sigue practicando!';
+                resultSubtextEl.textContent = 'Repasa las raíces irregulares y las tildes e inténtalo de nuevo.';
+            }
+
+            // Construir lista resumen
+            summaryListEl.innerHTML = '';
+            userResults.forEach((res, idx) => {
+                const item = document.createElement('div');
+                const cardStyle = res.isCorrect
+                    ? 'bg-emerald-50/60 border-emerald-200'
+                    : res.isOnlyDiacriticError
+                        ? 'bg-amber-50/60 border-amber-200'
+                        : 'bg-rose-50/60 border-rose-200';
+                item.className = `p-4 rounded-xl border text-sm ${cardStyle}`;
+
+                const afterText = res.question.after.startsWith(',') ? res.question.after : ` ${res.question.after}`;
+                const safeUserAnswer = res.userAnswer.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                const statusBadge = res.isCorrect
+                    ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Correcto</span>'
+                    : res.isOnlyDiacriticError
+                        ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Tilde / ç</span>'
+                        : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Incorrecto</span>';
+
+                item.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-1">
+                        <span class="font-semibold text-slate-700">${idx + 1}. (${res.question.verb})</span>
+                        ${statusBadge}
+                    </div>
+                    <p class="text-slate-800">
+                        ${res.question.before} <span class="font-bold text-slate-900 underline decoration-emerald-500">${res.question.answer}</span>${afterText}
+                    </p>
+                    ${!res.isCorrect ? `<p class="text-xs text-slate-600 mt-1">Tu respuesta: <span class="line-through font-medium">${safeUserAnswer}</span></p>` : ''}
+                `;
+                summaryListEl.appendChild(item);
+            });
+        }
+
+        // Mezclar arreglo (algoritmo Fisher-Yates)
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Reiniciar la prueba (con opción de mezclar)
+        function restartQuiz(shouldShuffle = false) {
+            activeQuestions = shouldShuffle ? shuffleArray(baseQuestions) : [...baseQuestions];
+            currentIndex = 0;
+            correctCount = 0;
+            userResults = [];
+            resultsScreen.classList.add('hidden');
+            headerStats.classList.remove('hidden');
+            quizScreen.classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // Eventos
+        submitBtn.addEventListener('click', checkAnswer);
+        nextBtn.addEventListener('click', nextQuestion);
+        restartBtn.addEventListener('click', () => restartQuiz(false));
+        shuffleBtn.addEventListener('click', () => restartQuiz(true));
+
+        charButtons.forEach(btn => {
+            btn.addEventListener('click', () => insertCharacter(btn.dataset.char));
+        });
+
+        // Soporte para presionar Enter para enviar o avanzar
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !quizScreen.classList.contains('hidden')) {
+                e.preventDefault();
+                if (!hasAnswered) {
+                    checkAnswer();
+                } else {
+                    nextQuestion();
+                }
+            }
+        });
+
+        // Iniciar la aplicación
+        window.onload = renderQuestion;
+    </script>
+</body>
+</html>
